@@ -117,6 +117,11 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 }
 .g #o { display: flex; }
 .p #o { display: none; }
+#y {
+  position: absolute; top: .6em; right: 3.3em; padding: .3em .55em; background: #03222dd9;
+  box-shadow: inset 0 0 0 2px #7ff3ff, 0 .3em 1em #0009; font-size: 1.3em; opacity: .8; z-index: 1;
+}
+.p #y { display: none; }
 #i {
   position: absolute; top: 1em; left: 1.2em; margin: 0; font: .8em/1.6 ui-monospace, Consolas, monospace;
   white-space: pre-wrap; text-shadow: 0 1px 4px #000; pointer-events: none;
@@ -160,6 +165,8 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
   </div>
 </div>
 <button id=o aria-label=Menu>≡</button>
+<!-- back to the house: a tab the house opened is just closed (the house is still open behind it), otherwise go there -->
+<a id=y href=../house/ title="Назад у будинок" aria-label="Назад у будинок" onclick="if(history.length<2&&/\/house\//.test(document.referrer)){window.close();if(window.closed)return false}">🏠</a>
 <pre id=i></pre>
 <script>
 /*SCRIPT*/
