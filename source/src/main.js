@@ -16,9 +16,11 @@ const say = (m, to, ms) => {
   return new Promise((r) => { a.ready.then(() => setTimeout(r)); setTimeout(r, document.hidden ? 0 : 1e3); });
 };
 const fail = (m) => { throw new Error(m, { cause: 1 }); }; // cause marks a message that is shown as it is
-if (!navigator.gpu) fail('This scene needs WebGPU. Try a current Chrome or Edge.');
+// no WebGPU: in Chromium on Linux it is usually just switched off, so say how to switch it on
+const noGpu = (m) => { if (navigator.userAgentData && /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) $('x').hidden = false; fail(m); };
+if (!navigator.gpu) noGpu(isSecureContext ? 'Цій сцені потрібен WebGPU. Спробуйте свіжий Chrome або Edge.' : 'WebGPU працює лише через https.');
 const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-if (!adapter) fail('No WebGPU adapter found.');
+if (!adapter) noGpu('WebGPU вимкнено (No WebGPU adapter found).');
 $('w').hidden = !!navigator.userAgentData; // only Chromium-based browsers have it
 const hasTS = adapter.features.has('timestamp-query');
 const device = await adapter.requestDevice({ requiredFeatures: hasTS ? ['timestamp-query'] : [] });

@@ -57,6 +57,12 @@ p { margin: 0; }
 }
 .e #p { visibility: hidden; }
 .e #s { font-size: 1.1em; letter-spacing: 0; text-transform: none; }
+#x { margin-top: 1.4em; padding: 1em 1.4em; border-radius: .6em; background: #03131ccc; box-shadow: 0 0 0 1px #7ff3ff40;
+  text-align: left; font-weight: 500; -webkit-user-select: text; user-select: text; }
+#x ol { margin: .6em 0; padding-left: 1.4em; }
+#x li { margin: .3em 0; }
+#x code { padding: .1em .4em; border-radius: .3em; background: #0b3a4d; color: #9ff6ff; font-weight: 700; }
+#x b { color: #fff; }
 
 /* buttons */
 button, a {
@@ -124,7 +130,17 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 <div id=m>
   <h1>Abyssal Garden</h1>
   <div id=a>
-    <div id=l><div id=p><i id=b></i></div><p id=s>Diving…</p><p id=w hidden>Use Google Chrome for optimal experience</p></div>
+    <div id=l><div id=p><i id=b></i></div><p id=s>Diving…</p><p id=w hidden>Use Google Chrome for optimal experience</p>
+      <div id=x hidden>
+        <p>Браузер не дає сторінці WebGPU. У Chrome на Linux його треба ввімкнути:</p>
+        <ol>
+          <li>Відкрийте <code>chrome://flags</code> (скопіюйте в адресний рядок)</li>
+          <li><b>Unsafe WebGPU Support</b> → Enabled</li>
+          <li><b>Vulkan</b> → Enabled</li>
+          <li>Натисніть <b>Relaunch</b> і відкрийте цю сторінку знову</li>
+        </ol>
+        <p>Перевірити: <code>chrome://gpu</code> → рядок WebGPU має бути «Hardware accelerated».</p>
+      </div></div>
     <div id=g>
       <button id=d>Dive in</button>
       <p id=q><span>Detail</span><button>Low</button><button>Medium</button><button>High</button></p>
