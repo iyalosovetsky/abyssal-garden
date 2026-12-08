@@ -641,5 +641,6 @@ lookAt(...POSES[0]);
 await say('Letting the light in…', 1, 400);
 render(); await Q.onSubmittedWorkDone();
 setTimeout(keep, 15e3, 'abyssalLoad', ''); // the load counts as survived after 15 s of frames
-ui(true);
+// straight into the water, no start menu: a click on the scene captures the mouse, Esc opens the menu (detail, keys)
+ui(false); bDive.textContent = 'Resume';
 requestAnimationFrame((t) => { F[LAST] = t; requestAnimationFrame(frame); });
